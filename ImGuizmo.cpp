@@ -2232,7 +2232,7 @@ namespace IMGUIZMO_NAMESPACE
          if (type != MT_NONE)
          {
 #if IMGUI_VERSION_NUM >= 18723
-            ImGui::SetNextFrameWantCaptureMouse(true);
+            // ImGui::SetNextFrameWantCaptureMouse(true);
 #else
             ImGui::CaptureMouseFromApp();
 #endif
@@ -2283,7 +2283,7 @@ namespace IMGUIZMO_NAMESPACE
          if (type != MT_NONE)
          {
 #if IMGUI_VERSION_NUM >= 18723
-            ImGui::SetNextFrameWantCaptureMouse(true);
+            // ImGui::SetNextFrameWantCaptureMouse(true);
 #else
             ImGui::CaptureMouseFromApp();
 #endif
@@ -2406,7 +2406,7 @@ namespace IMGUIZMO_NAMESPACE
          if (type != MT_NONE)
          {
 #if IMGUI_VERSION_NUM >= 18723
-            ImGui::SetNextFrameWantCaptureMouse(true);
+            // ImGui::SetNextFrameWantCaptureMouse(true);
 #else
             ImGui::CaptureMouseFromApp();
 #endif
