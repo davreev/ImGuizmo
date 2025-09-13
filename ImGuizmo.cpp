@@ -2156,6 +2156,12 @@ namespace IMGUIZMO_NAMESPACE
       if (gContext.mbUsing && (gContext.GetCurrentID() == gContext.mEditingID) && IsTranslateType(gContext.mCurrentOperation))
       {
 #if IMGUI_VERSION_NUM >= 18723
+         // DEBUG(dr): This is problematic when the next frame has a mouse up event. It doesn't get
+         // forwarded to the app which prevents correct exit from other click and drag behaviors
+         // (e.g. camera controllers).
+         //
+         // How do regular ImGui widgets handle this? Hover behaviour seems to be ignored when mouse
+         // buttons are already down.
          ImGui::SetNextFrameWantCaptureMouse(true);
 #else
          ImGui::CaptureMouseFromApp();
@@ -2232,7 +2238,7 @@ namespace IMGUIZMO_NAMESPACE
          if (type != MT_NONE)
          {
 #if IMGUI_VERSION_NUM >= 18723
-            // ImGui::SetNextFrameWantCaptureMouse(true);
+            ImGui::SetNextFrameWantCaptureMouse(true);
 #else
             ImGui::CaptureMouseFromApp();
 #endif
@@ -2283,7 +2289,7 @@ namespace IMGUIZMO_NAMESPACE
          if (type != MT_NONE)
          {
 #if IMGUI_VERSION_NUM >= 18723
-            // ImGui::SetNextFrameWantCaptureMouse(true);
+            ImGui::SetNextFrameWantCaptureMouse(true);
 #else
             ImGui::CaptureMouseFromApp();
 #endif
@@ -2406,7 +2412,7 @@ namespace IMGUIZMO_NAMESPACE
          if (type != MT_NONE)
          {
 #if IMGUI_VERSION_NUM >= 18723
-            // ImGui::SetNextFrameWantCaptureMouse(true);
+            ImGui::SetNextFrameWantCaptureMouse(true);
 #else
             ImGui::CaptureMouseFromApp();
 #endif
